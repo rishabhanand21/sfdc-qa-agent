@@ -1,0 +1,10 @@
+description = "Generate Python Playwright UI automation script from test cases and test data"
+prompt = """
+Read `GEMINI.md`, `artifacts/{{args}}-testcases.md`, and `artifacts/{{args}}-testdata.csv`.
+Act as a Senior QA Automation Architect and write a clean, modular Python 3 + Playwright (`pytest`) UI automation script for Salesforce Lightning Experience.
+Requirements:
+- Read test data dynamically from `artifacts/{{args}}-testdata.csv`.
+- Use Page Object Model (POM) structure or clean helper functions with resilient Salesforce Lightning selectors (`get_by_role`, `get_by_label`, toast message assertions).
+- Cover the main Positive and Negative validation flows from `artifacts/{{args}}-testcases.md`.
+- Save the complete script to `artifacts/test_{{args}}.py` and show a brief summary of covered test methods in the chat.
+"""

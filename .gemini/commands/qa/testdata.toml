@@ -1,0 +1,6 @@
+description = "Generate Salesforce CSV test data from test cases"
+prompt = """
+Read `GEMINI.md` and `artifacts/{{args}}-testcases.md`.
+Act as a Salesforce Test Data Management Lead and generate realistic test data covering positive, negative, boundary, and duplicate scenarios.
+Save the records as a clean CSV file in `artifacts/{{args}}-testdata.csv` (include a `Test_Case_ID` and `Scenario_Type` column alongside the Salesforce Lead/Account/Contact fields) and show a brief table summary in the chat.
+"""

@@ -1,0 +1,11 @@
+description = "Generate Salesforce test cases from a user story"
+prompt = """
+Read `GEMINI.md` and the user story in `stories/{{args}}.md`.
+Act as a Senior Salesforce QA Lead and write detailed test cases covering:
+1. Positive / Happy Path flows
+2. Negative / Validation error flows
+3. Boundary & Duplicate checks
+
+For each test case include: Test Case ID, Title, Category, Preconditions, Test Steps (with Salesforce Lightning field names), Test Data, and Expected Result.
+Save the output to `artifacts/{{args}}-testcases.md` and show a summary in the chat.
+"""

@@ -1,0 +1,11 @@
+Test_Case_ID,Scenario_Type,FirstName,LastName,Company,Email,Phone,AnnualRevenue,LeadSource,Status
+TC-KAN-4-01,Positive,,Smith,Acme Corp,,,,"Open - Not Contacted"
+TC-KAN-4-02,Positive,John,Doe,Global Tech,john.doe@globaltech.com,555-0199,750000,Web,"Working - Contacted"
+TC-KAN-4-03,Positive,Sarah,Connor,Beta LLC,,555-0144,500000,Phone Inquiry,Qualified
+TC-KAN-4-04,Negative,Invalid,,Incomplete Corp,invalid.ln@incomplete.com,555-0155,100000,Partner Referral,"Open - Not Contacted"
+TC-KAN-4-05,Negative,Robert,Johnson,,robert.johnson@example.com,555-0166,250000,Advertisement,"Open - Not Contacted"
+TC-KAN-4-06,Negative,Michael,Vance,MegaCorp Industries,,555-0177,1500000,Web,Qualified
+TC-KAN-4-07,Boundary,Alice,Boundary,Exact Limit LLC,,555-0188,1000000,Partner,Qualified
+TC-KAN-4-07,Boundary,Bob,Overlimit,Exceed LLC,bob.overlimit@exceed.com,555-0192,1000001,Partner,Qualified
+TC-KAN-4-08,Duplicate,David,Duplicate,Apex Innovations,david.d@apexinnovations.com,555-0133,800000,Other,Qualified
+TC-KAN-4-09,Security,Support,User,Secure Corp,support.user@securecorp.com,555-0111,300000,Web,Qualified
