@@ -218,3 +218,28 @@ This document contains comprehensive test cases for user story **KAN-4**, coveri
 - **Expected Result:**
   - Salesforce Duplicate Management / custom duplicate rule flags the potential duplicate Account.
   - User is presented with a warning: `A potential duplicate account was found.` with options to choose the existing account or create a new one.
+
+---
+
+## 4. Manual-to-Automation Traceability
+
+Each manual test case below is mapped to its executable Pytest test by the stable `tc_id` marker. The marker is visible in Pytest collection and can be used by reporting tools to connect manual design, automated execution, and defects.
+
+| Manual Test Case ID | Scenario | Automated Test Function | Automation Status |
+|---|---|---|---|
+| TC-KAN-4-01 | Create Lead with minimum mandatory fields | `test_tc_sfdc_1_01_create_lead_mandatory` | Automated |
+| TC-KAN-4-02 | Create Lead with all fields populated | `test_tc_sfdc_1_02_create_lead_all_fields` | Automated |
+| TC-KAN-4-03 | Convert qualified Lead (revenue <= $1M, no Email) | `test_tc_sfdc_1_03_convert_qualified_lead` | Automated |
+| TC-KAN-4-04 | Create Lead without Last Name | `test_tc_sfdc_1_04_create_lead_missing_lastname` | Automated |
+| TC-KAN-4-05 | Create Lead without Company | `test_tc_sfdc_1_05_create_lead_missing_company` | Automated |
+| TC-KAN-4-06 | Convert Lead above $1M with blank Email | `test_tc_sfdc_1_06_convert_revenue_exceeds_no_email` | Automated |
+| TC-KAN-4-07 | Revenue threshold boundary and Email retry | `test_tc_sfdc_1_07_boundary_revenue` | Automated |
+| TC-KAN-4-08 | Duplicate Account detection during conversion | `test_tc_sfdc_1_08_duplicate_check` | Automated |
+
+### Traceability convention
+- The manual Test Case ID is the canonical identifier.
+- Each automated test uses `@pytest.mark.tc_id("TC-KAN-4-XX")` with the matching manual ID.
+- Run all tests with `pytest artifacts/test_KAN-4.py -v`.
+- Run a single mapped test with, for example, `pytest -m "tc_id('TC-KAN-4-06')" -v` only if the marker expression is supported by the installed Pytest version; otherwise use the test function name with `-k`.
+- The current suite automates all eight documented test cases. Manual execution evidence/status can be maintained separately by the QA team; an automated marker does not imply a manual test was independently executed.
+
