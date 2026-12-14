@@ -296,10 +296,12 @@ class SetupHelper:
         self.page.wait_for_url(URL_RECORD, wait_until="commit", timeout=20000)
         self.cleanup_registry.append({"sobject": "Account", "url": self.page.url}); return self.page.url
 
+@pytest.mark.tc_id("TC-KAN-4-01")
 def test_tc_sfdc_1_01_create_lead_mandatory(page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
     raw = get_record_by_id(test_data, "TC-KAN-4-01"); assert raw is not None
     SetupHelper(page, cleanup_registry).create_lead(isolate_row(raw, run_suffix))
 
+@pytest.mark.tc_id("TC-KAN-4-02")
 def test_tc_sfdc_1_02_create_lead_all_fields(page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
     raw = get_record_by_id(test_data, "TC-KAN-4-02"); assert raw is not None
     data = isolate_row(raw, run_suffix)
@@ -308,6 +310,7 @@ def test_tc_sfdc_1_02_create_lead_all_fields(page: Page, test_data, run_suffix: 
     body = page.locator("body")
     expect(body).to_contain_text(data["Company"]); expect(body).to_contain_text(data["Email"]); expect(body).to_contain_text(data["Phone"])
 
+@pytest.mark.tc_id("TC-KAN-4-03")
 def test_tc_sfdc_1_03_convert_qualified_lead(page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
     raw = get_record_by_id(test_data, "TC-KAN-4-03"); assert raw is not None
     data = isolate_row(raw, run_suffix)
@@ -317,18 +320,21 @@ def test_tc_sfdc_1_03_convert_qualified_lead(page: Page, test_data, run_suffix: 
     dp.click_convert(); dp.confirm_conversion()
     dp.verify_converted_entities_and_register_cleanup(data, cleanup_registry, expect_opportunity=True)
 
+@pytest.mark.tc_id("TC-KAN-4-04")
 def test_tc_sfdc_1_04_create_lead_missing_lastname(page: Page, test_data, run_suffix: str):
     raw = get_record_by_id(test_data, "TC-KAN-4-04"); assert raw is not None
     SalesforceLoginPage(page).navigate_to_leads()
     cp = LeadCreatePage(page); cp.click_new(); cp.fill_from_row(isolate_row(raw, run_suffix)); cp.save(expect_success=False)
     cp.expect_field_validation_error("Last Name")
 
+@pytest.mark.tc_id("TC-KAN-4-05")
 def test_tc_sfdc_1_05_create_lead_missing_company(page: Page, test_data, run_suffix: str):
     raw = get_record_by_id(test_data, "TC-KAN-4-05"); assert raw is not None
     SalesforceLoginPage(page).navigate_to_leads()
     cp = LeadCreatePage(page); cp.click_new(); cp.fill_from_row(isolate_row(raw, run_suffix)); cp.save(expect_success=False)
     cp.expect_field_validation_error("Company")
 
+@pytest.mark.tc_id("TC-KAN-4-06")
 def test_tc_sfdc_1_06_convert_revenue_exceeds_no_email(page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
     raw = get_record_by_id(test_data, "TC-KAN-4-06")
     assert raw is not None
@@ -359,6 +365,7 @@ def test_tc_sfdc_1_06_convert_revenue_exceeds_no_email(page: Page, test_data, ru
     expect(dialog.get_by_text(expected_error, exact=True)).to_be_visible(timeout=15000)
     expect(dialog).to_be_visible()
 
+@pytest.mark.tc_id("TC-KAN-4-07")
 def test_tc_sfdc_1_07_boundary_revenue(page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
     recs = [r for r in test_data if r.get("Test_Case_ID") == "TC-KAN-4-07"]
     assert len(recs) == 2
@@ -458,6 +465,7 @@ def test_tc_sfdc_1_07_boundary_revenue(page: Page, test_data, run_suffix: str, c
         expect_opportunity=True
     )
 
+@pytest.mark.tc_id("TC-KAN-4-08")
 def test_tc_sfdc_1_08_duplicate_check(page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
     raw = get_record_by_id(test_data, "TC-KAN-4-08"); assert raw is not None
     data = isolate_row(raw, run_suffix)
