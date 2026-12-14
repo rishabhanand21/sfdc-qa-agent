@@ -140,7 +140,13 @@ playwright install chromium
 
 ### 2. Configure Salesforce access
 
-Create a local `.env` file (never commit it):
+Copy the template to a local `.env` file and fill in your own values (never commit `.env`):
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env`:
 
 ```env
 SF_LOGIN_URL=https://your-salesforce-domain.my.salesforce.com
