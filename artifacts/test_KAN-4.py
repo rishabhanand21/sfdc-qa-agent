@@ -232,7 +232,16 @@ class LeadDetailPage:
         mc.click()
 
     def confirm_conversion(self):
-        self.page.get_by_role("button", name="Convert", exact=True).click()
+        # Scope the action to the active conversion dialog and wait until
+        # Salesforce has finished loading its conversion controls.
+        dialog = self.page.get_by_role("dialog", name="Convert Lead")
+        dialog.wait_for(state="visible", timeout=15000)
+        convert_btn = dialog.get_by_role("button", name="Convert", exact=True)
+        expect(convert_btn).to_be_enabled(timeout=20000)
+        convert_btn.click()
+        # Salesforce disables the action buttons while conversion is processing.
+        # Wait for the dialog to close before checking the conversion result.
+        dialog.wait_for(state="hidden", timeout=45000)
 
     def verify_converted_entities_and_register_cleanup(self, expected_row: Dict[str, str], cleanup_registry: List[Dict[str, str]], expect_opportunity: bool = True):
         expect(self.page.locator("text=/Your lead has been converted/i").first).to_be_visible(timeout=20000)
