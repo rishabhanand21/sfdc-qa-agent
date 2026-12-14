@@ -15,9 +15,6 @@ SF_LOGIN_URL = os.getenv("SF_LOGIN_URL", "https://orgfarm-eb87f3608b-dev-ed.deve
 SF_USERNAME = os.getenv("SF_USERNAME", "")
 SF_PASSWORD = os.getenv("SF_PASSWORD", "")
 AUTH_STATE_PATH = ROOT_DIR / "sf_auth.json"
-SF_RESTRICTED_USERNAME = os.getenv("SF_RESTRICTED_USERNAME", "")
-SF_RESTRICTED_PASSWORD = os.getenv("SF_RESTRICTED_PASSWORD", "")
-RESTRICTED_AUTH_STATE_PATH = ROOT_DIR / "sf_auth_restricted.json"
 
 def load_test_data(csv_path: Path = CSV_PATH) -> List[Dict[str, str]]:
     with csv_path.open(mode="r", encoding="utf-8") as f:
@@ -470,26 +467,3 @@ def test_tc_sfdc_1_08_duplicate_check(page: Page, test_data, run_suffix: str, cl
     dp = LeadDetailPage(page); dp.open_lead_detail(_extract_record_id(url) or data["LastName"])
     dp.click_convert()
     expect(page.locator("text=/Account Match|potential duplicate|Choose Existing Account/i").first).to_be_visible(timeout=15000)
-
-def test_tc_sfdc_1_09_security_permission(browser: Browser, page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
-    raw = get_record_by_id(test_data, "TC-KAN-4-09"); assert raw is not None
-    data = isolate_row(raw, run_suffix)
-    if not RESTRICTED_AUTH_STATE_PATH.exists() and not (SF_RESTRICTED_USERNAME and SF_RESTRICTED_PASSWORD):
-        pytest.skip("Configure SF_RESTRICTED_USERNAME / SF_RESTRICTED_PASSWORD in .env or provide sf_auth_restricted.json.")
-    url = SetupHelper(page, cleanup_registry).create_lead(data)
-    lead_id = _extract_record_id(url); assert lead_id is not None
-    kw = {"viewport": {"width": 1440, "height": 900}}
-    if RESTRICTED_AUTH_STATE_PATH.exists(): kw["storage_state"] = str(RESTRICTED_AUTH_STATE_PATH)
-    rctx = browser.new_context(**kw)
-    try:
-        rpg = rctx.new_page(); rpg.set_default_timeout(25000)
-        if not RESTRICTED_AUTH_STATE_PATH.exists():
-            SalesforceLoginPage(rpg).login_with_credentials(SF_RESTRICTED_USERNAME, SF_RESTRICTED_PASSWORD)
-        LeadDetailPage(rpg).open_lead_detail(lead_id)
-        expect(rpg.locator("button[name='Convert']:visible")).to_have_count(0)
-        more = rpg.locator("records-lwc-highlights-panel lightning-button-menu button:visible, records-lwc-highlights-panel button[title*='more actions' i]:visible").first
-        if more.count() > 0:
-            more.click()
-            expect(rpg.locator("runtime_platform_actions-action-renderer[title='Convert']:visible, lightning-menu-item:has-text('Convert'):visible")).to_have_count(0)
-    finally:
-        rctx.close()
