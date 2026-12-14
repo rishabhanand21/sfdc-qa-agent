@@ -348,7 +348,9 @@ def test_tc_sfdc_1_06_convert_revenue_exceeds_no_email(page: Page, test_data, ru
         "when Annual Revenue exceeds $1,000,000."
     )
 
-    expect(dialog.get_by_text(expected_error, exact=True)).to_be_visible(timeout=15000)
+    # Salesforce can render record-validation errors in a page-level alert/toast,
+    # outside the Convert Lead dialog. Search the whole page, not only the dialog.
+    expect(page.get_by_text(expected_error, exact=True)).to_be_visible(timeout=20000)
     expect(dialog).to_be_visible()
 
 def test_tc_sfdc_1_07_boundary_revenue(page: Page, test_data, run_suffix: str, cleanup_registry: List[Dict[str, str]]):
