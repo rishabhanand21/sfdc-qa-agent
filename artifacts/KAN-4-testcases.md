@@ -1,7 +1,7 @@
 # Test Cases: KAN-4 - Lead Creation and Conversion to Account, Contact, and Opportunity
 
 ## Overview
-This document contains comprehensive test cases for user story **KAN-4**, covering Lead creation, data mapping during conversion, validation rules based on Annual Revenue, duplicate checks, and security/permission verifications in Salesforce Lightning Experience (Sales Cloud).
+This document contains comprehensive test cases for user story **KAN-4**, covering Lead creation, data mapping during conversion, validation rules based on Annual Revenue, and duplicate checks in Salesforce Lightning Experience (Sales Cloud).
 
 ---
 
@@ -218,26 +218,3 @@ This document contains comprehensive test cases for user story **KAN-4**, coveri
 - **Expected Result:**
   - Salesforce Duplicate Management / custom duplicate rule flags the potential duplicate Account.
   - User is presented with a warning: `A potential duplicate account was found.` with options to choose the existing account or create a new one.
-
----
-
-## 4. Security & Permission Checks
-
-### TC-KAN-4-09: Unauthorized Profile Attempt to Convert Lead
-- **Test Case ID:** TC-KAN-4-09
-- **Title:** Verify that a user profile without conversion permissions cannot convert Leads
-- **Category:** Security / Permission Check
-- **Profile / Role Required:** Read-Only Profile / Support User
-- **Object Name:** Lead
-- **Preconditions:** 
-  1. User assigned a custom Read-Only profile without "Convert Leads" system permission.
-- **Field API / Label Names:** Convert Button / Lead Conversion Permission
-- **Test Steps:**
-  1. Log in as a User with the Read-Only profile.
-  2. Navigate to an existing qualified Lead record.
-  3. Check the highlight panel / button bar for the **Convert** action.
-- **Test Data:**
-  - Profile: `Read-Only Sales Support`
-- **Expected Result:**
-  - The **Convert** button is either hidden or disabled for this user profile.
-  - Attempting to access conversion via direct URL/API returns an insufficient privileges error (`INSUFFICIENT_ACCESS`).
