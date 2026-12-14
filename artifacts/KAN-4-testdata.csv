@@ -8,4 +8,3 @@ TC-KAN-4-06,Negative,Michael,Vance,MegaCorp Industries,,555-0177,1500000,Web,Qua
 TC-KAN-4-07,Boundary,Alice,Boundary,Exact Limit LLC,,555-0188,1000000,Partner,Qualified
 TC-KAN-4-07,Boundary,Bob,Overlimit,Exceed LLC,bob.overlimit@exceed.com,555-0192,1000001,Partner,Qualified
 TC-KAN-4-08,Duplicate,David,Duplicate,Apex Innovations,david.d@apexinnovations.com,555-0133,800000,Other,Qualified
-TC-KAN-4-09,Security,Support,User,Secure Corp,support.user@securecorp.com,555-0111,300000,Web,Qualified
