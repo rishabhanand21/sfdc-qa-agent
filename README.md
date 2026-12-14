@@ -71,7 +71,7 @@ The validation rule itself is configured in the Salesforce org; this repository 
 
 ## Automated test coverage
 
-The current executable suite contains **8 test functions**:
+The current executable suite contains **8 test functions**, each tagged with its matching manual Test Case ID using a registered Pytest marker:
 
 | Test | Scenario | Coverage |
 |---|---|---|
@@ -83,6 +83,8 @@ The current executable suite contains **8 test functions**:
 | TC-KAN-4-06 | Convert Lead above $1M without Email | Negative business-rule validation |
 | TC-KAN-4-07 | $1M / $1,000,001 boundary and email retry | Boundary + positive/negative |
 | TC-KAN-4-08 | Duplicate Account detection during conversion | Duplicate handling |
+
+The complete manual steps and the Manual TC ID → automated test mapping are maintained in [artifacts/KAN-4-testcases.md](artifacts/KAN-4-testcases.md). Tests are tagged with `@pytest.mark.tc_id(...)` for traceability.
 
 **Latest full-suite result recorded during development: `8 passed`.** Execution time in that run was approximately 5 minutes 12 seconds. Results depend on Salesforce org configuration, credentials, data, and environment.
 
